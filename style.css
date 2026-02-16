@@ -1,0 +1,75 @@
+body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form, .report {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-weight: bold;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-color: #74ebd5;
+      outline: none;
+    }
+    button {
+      background: #74ebd5;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-right: 10px;
+    }
+    button:hover {
+      background: #4bb3a7;
+    }
+    #bookList {
+      list-style: none;
+      padding: 0;
+    }
+    #bookList li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 6px;
+      border-left: 5px solid #74ebd5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .actions button {
+      background: #ACB6E5;
+      font-size: 14px;
+      padding: 6px 12px;
+    }
+    .actions button:hover {
+      background: #8a9cd6;
+    }

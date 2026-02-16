@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Library Management System</h1>
+    
+    <form id="addBookForm">
+      <h2>Add a New Book</h2>
+      <label for="addTitle">Book Title</label>
+      <input type="text" id="addTitle" placeholder="Enter book title" required>
+
+      <label for="addAuthor">Author Name</label>
+      <input type="text" id="addAuthor" placeholder="Enter author name" required>
+
+      <label for="addCopies">Number of Copies</label>
+      <input type="number" id="addCopies" placeholder="Enter number of copies" required>
+
+      <button type="button" id="addBookBtn">Add Book</button>
+    </form>
+
+    <div class="report">
+      <h2>Library Report</h2>
+      <ul id="bookList"></ul>
+      <p id="totals"></p>
+    </div>
+  </div>
+
+<script>
+let books = [];
+
+function addBook() {
+  const title = document.getElementById("addTitle").value.trim();
+  const authorName = document.getElementById("addAuthor").value.trim();
+  const copies = Number(document.getElementById("addCopies").value);
+
+  if (!title || !authorName) {
+    alert("Title and Author cannot be empty");
+    return;
+  }
+
+  if (isNaN(copies) || copies <= 0) {
+    alert("Copies must be a number greater than 0");
+    return;
+  }
+
+  const existingBook = books.find(
+    (book) => book.title.toLowerCase() === title.toLowerCase()
+  );
+
+  if (existingBook) {
+    existingBook.availableCopies += copies;
+    alert(`Added ${copies} more copies of "${title}"`);
+  } else {
+    const newBook = {
+      title,
+      authorName,
+      availableCopies: copies,
+      borrowedCopies: 0,
+      borrowCount: 0,
+    };
+    books.push(newBook);
+    alert(`Book "${title}" added successfully`);
+  }
+
+  displayBooks();
+}
+
+function borrowBook(title) {
+  const book = books.find(
+    (b) => b.title.toLowerCase() === title.toLowerCase()
+  );
+  if (!book) {
+    alert("Book not found");
+    return;
+  }
+  if (book.availableCopies > 0) {
+    book.availableCopies--;
+    book.borrowedCopies++;
+    book.borrowCount++;
+    alert(`You borrowed "${book.title}" successfully`);
+  } else {
+    alert(`"${book.title}" is out of stock`);
+  }
+  displayBooks();
+}
+
+function returnBook(title) {
+  const book = books.find(
+    (b) => b.title.toLowerCase() === title.toLowerCase()
+  );
+  if (!book) {
+    alert("Book not found");
+    return;
+  }
+  if (book.borrowedCopies > 0) {
+    book.borrowedCopies--;
+    book.availableCopies++;
+    alert(`You returned "${book.title}" successfully`);
+  } else {
+    alert(`No borrowed copies of "${book.title}" to return`);
+  }
+  displayBooks();
+}
+
+function calculateTotals() {
+  let totalAvailable = 0;
+  let totalBorrowed = 0;
+  books.forEach((book) => {
+    totalAvailable += book.availableCopies;
+    totalBorrowed += book.borrowedCopies;
+  });
+  return { totalAvailable, totalBorrowed };
+}
+
+function displayBooks() {
+  const bookList = document.getElementById("bookList");
+  bookList.innerHTML = "";
+
+  books.forEach((book) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <span>${book.title} by ${book.authorName} | Available: ${book.availableCopies} | Borrowed: ${book.borrowedCopies}</span>
+      <div class="actions">
+        <button onclick="borrowBook('${book.title}')">Borrow</button>
+        <button onclick="returnBook('${book.title}')">Return</button>
+      </div>
+    `;
+    bookList.appendChild(li);
+  });
+
+  const totals = calculateTotals();
+  document.getElementById("totals").textContent =
+    `📊 Total Available: ${totals.totalAvailable} | 📊 Total Borrowed: ${totals.totalBorrowed}`;
+}
+
+document.getElementById("addBookBtn").addEventListener("click", addBook);
+</script>
+</body>
+</html>

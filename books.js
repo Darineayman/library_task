@@ -1,9 +1,3 @@
-let book ={
-  title,
-  authorName,
-  availableCopies,
-  borrowedCopies
-}
 
 const books = [
   {
